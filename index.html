@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstFans - Alternativa a OnlyFans para Creadores</title>
+    <meta name="description" content="Plataforma segura para creadores. Gana más dinero">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #4ecdc4;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+        
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(78, 205, 196, 0.3)); }
+            to { filter: drop-shadow(0 0 30px rgba(78, 205, 196, 0.5)); }
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #4ecdc4;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .discovery-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+        }
+        
+        .discovery-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .discovery-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b6b;
+        }
+        
+        .discovery-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .discovery-image {
+            text-align: center;
+        }
+        
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+            border-radius: 30px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .phone-content {
+            color: #4ecdc4;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .earnings-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .earnings-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4ecdc4;
+            display: block;
+        }
+        
+        .privacy-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(69, 183, 209, 0.1), rgba(118, 75, 162, 0.1));
+        }
+        
+        .privacy-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .privacy-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .privacy-icon {
+            font-size: 2rem;
+            color: #4ecdc4;
+        }
+        
+        .final-cta {
+            padding: 80px 0;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(255, 107, 107, 0.2) 0%, transparent 70%);
+        }
+        
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .big-cta {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+            display: inline-block;
+        }
+        
+        .big-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section a {
+            color: #ffffff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: #4ecdc4;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .discovery-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .phone-mockup {
+                width: 250px;
+                height: 500px;
+            }
+            
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">InstFans</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#ganancias">Ganancias</a></li>
+                <li><a href="#privacidad">Privacidad</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="#registro" class="cta-button">Únete Ahora</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>La Plataforma Global para Creadores</h1>
+                    <p>Únete a InstFans, una plataforma global para creadores. Sé descubierto, gana más dinero y disfruta de libertad creativa total.</p>
+                    <a href="#registro" class="big-cta">Comienza a Ganar Ahora</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="caracteristicas">
+            <div class="container">
+                <h2 class="section-title">Un Espacio Seguro para TODOS los Creadores</h2>
+                <p class="section-subtitle">Alternativa confiable y segura a OnlyFans</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🎯</span>
+                        <h3>Página de Descubrimiento</h3>
+                        <p>¡Sé Notado, Cobra! Nuestra página de descubrimiento pone tu contenido frente a una audiencia más amplia, ayudándote a ganar visibilidad y atraer más fans.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">💰</span>
+                        <h3>Desbloquea tu Potencial de Ganancias</h3>
+                        <p>En InstFans, empoderamos a los creadores para crecer, interactuar y monetizar su contenido en un ambiente de apoyo.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h3>Libertad Creativa</h3>
+                        <p>Creadores reales, contenido real. Expresa tu creatividad sin límites en una plataforma que respeta tu arte.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="discovery-section">
+            <div class="container">
+                <div class="discovery-content">
+                    <div class="discovery-text">
+                        <h2>Aumenta tu Visibilidad Ahora</h2>
+                        <p>Nuestra plataforma innovadora te conecta con fans de todo el mundo. Utiliza nuestras herramientas de descubrimiento para hacer crecer tu audiencia de forma orgánica.</p>
+                        <a href="#registro" class="cta-button">Impulsa tu Visibilidad</a>
+                    </div>
+                    <div class="discovery-image">
+                        <div class="phone-mockup">
+                            <div class="phone-content">
+                                <p>📱 Interfaz Intuitiva</p>
+                                <p>📊 Analytics en Tiempo Real</p>
+                                <p>🌟 Contenido Destacado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="earnings-section" id="ganancias">
+            <div class="container">
+                <h2 class="section-title">Pagos Flexibles y Seguros</h2>
+                <p class="section-subtitle">InstFans asegura que tus transacciones permanezcan discretas. Tu información e identidad están completamente protegidas.</p>
+                
+                <div class="earnings-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">💳</span>
+                        <h3>Directo a tu Visa</h3>
+                        <p>Pagos instantáneos y seguros</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <span class="stat-number">🌍</span>
+                        <h3>Acceso Global</h3>
+                        <p>Opciones internacionales y SWIFT</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <span class="stat-number">₿</span>
+                        <h3>Pagos Crypto</h3>
+                        <p>Transacciones seguras instantáneas</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <span class="stat-number">🔒</span>
+                        <h3>100% Discreto</h3>
+                        <p>Privacidad y seguridad garantizada</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy-section" id="privacidad">
+            <div class="container">
+                <h2 class="section-title">Tu Privacidad es Nuestra Prioridad</h2>
+                <p class="section-subtitle">¿Buscas ganar dinero como creador pero preocupado por la privacidad? InstFans ofrece una plataforma donde puedes ganar de forma segura sin revelar detalles personales.</p>
+                
+                <div class="privacy-features">
+                    <div class="privacy-feature">
+                        <span class="privacy-icon">🛡️</span>
+                        <div>
+                            <h3>Protección de Datos</h3>
+                            <p>Tu información personal está encriptada y protegida</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-feature">
+                        <span class="privacy-icon">🔐</span>
+                        <div>
+                            <h3>Transacciones Discretas</h3>
+                            <p>Todos los pagos son completamente confidenciales</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-feature">
+                        <span class="privacy-icon">👤</span>
+                        <div>
+                            <h3>Anonimato Total</h3>
+                            <p>Controla qué información compartes públicamente</p>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-feature">
+                        <span class="privacy-icon">🌐</span>
+                        <div>
+                            <h3>Acceso Seguro</h3>
+                            <p>Conexión cifrada y segura en todo momento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" id="registro">
+            <div class="container">
+                <h2>Conviértete en un Creador OG</h2>
+                <p>Únete a miles de creadores que ya están ganando dinero de forma segura en InstFans. Tu aventura exclusiva comienza ahora.</p>
+                <a href="#" class="big-cta">Reclama tu Estado OG</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>InstFans</h3>
+                    <p>La plataforma global para creadores. Alternativa segura y confiable.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#caracteristicas">Características</a>
+                    <a href="#ganancias">Ganancias</a>
+                    <a href="#privacidad">Privacidad</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Soporte</h3>
+                    <a href="#">Centro de Ayuda</a>
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Contacto</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Telegram</a>
+                    <a href="#">Discord</a>
+                </div>
+            </div>
+            
+            <p>&copy; 2024 InstFans. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
